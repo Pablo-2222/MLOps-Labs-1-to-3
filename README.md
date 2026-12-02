@@ -1,6 +1,6 @@
 # MLOps-Labs-1-to-3
 
-<!-- Paste your GitHub Actions CI status badge here once the first workflow runs -->
+[![CI](https://github.com/Pablo-2222/MLOps-Labs-1-to-3/actions/workflows/CI.yml/badge.svg)](https://github.com/Pablo-2222/MLOps-Labs-1-to-3/actions/workflows/CI.yml)
 
 Incremental MLOps project for image classification (Oxford-IIIT Pet):
 
