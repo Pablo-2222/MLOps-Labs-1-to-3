@@ -1,6 +1,6 @@
-SRC := mylib api cli
+SRC := mylib api cli gui
 
-.PHONY: install format format-check lint test run-api refactor all
+.PHONY: install format format-check lint test run-api run-gui refactor all
 
 install:
 	uv sync --locked
@@ -19,6 +19,9 @@ test:
 
 run-api:
 	uv run uvicorn api.api:app --reload
+
+run-gui:
+	uv run python gui/app.py
 
 refactor: format lint
 
