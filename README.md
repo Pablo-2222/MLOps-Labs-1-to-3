@@ -1,6 +1,6 @@
 # MLOps-Labs-1-to-3
 
-[![CI](https://github.com/Pablo-2222/MLOps-Labs-1-to-3/actions/workflows/CI.yml/badge.svg)](https://github.com/Pablo-2222/MLOps-Labs-1-to-3/actions/workflows/CI.yml)
+[![CI](https://github.com/Pablo-2222/MLOps-Labs-1-to-3/actions/workflows/CICD.yml/badge.svg)](https://github.com/Pablo-2222/MLOps-Labs-1-to-3/actions/workflows/CICD.yml)
 
 Incremental MLOps project for image classification (Oxford-IIIT Pet):
 
