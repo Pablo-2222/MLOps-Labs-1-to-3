@@ -22,3 +22,7 @@ Check format, lint, and tests:
 ```bash
 make all
 ```
+
+## Live Demo
+
+- GUI (Gradio): https://pablomugicarra--image-classifier-gui-ui.us-east.modal.run/
