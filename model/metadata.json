@@ -1,0 +1,16 @@
+{
+  "model_name": "oxford-pets-classifier",
+  "version": 1,
+  "alias": "champion",
+  "run_id": "d8e834a2a40e44d8860e52b9fc310e3b",
+  "val_accuracy": 0.8125,
+  "test_accuracy": 0.7617879531207413,
+  "onnx_size_mb": 6.26,
+  "metrics": {
+    "train_loss": 0.6708660177562548,
+    "train_acc": 0.8705842391304348,
+    "val_loss": 0.6745940317278323,
+    "val_acc": 0.8125,
+    "final_val_acc": 0.8125
+  }
+}

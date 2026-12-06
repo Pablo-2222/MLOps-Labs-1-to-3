@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Lab 3: MLflow and training artifacts (keep exported model committed)
+data/
+mlflow.db
+mlruns/
+plots/
+results/

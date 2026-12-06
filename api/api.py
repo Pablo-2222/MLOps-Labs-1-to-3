@@ -1,18 +1,29 @@
+from contextlib import asynccontextmanager
 import io
 from pathlib import Path
 
-import uvicorn
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import HTMLResponse, Response
 from fastapi.templating import Jinja2Templates
 from PIL import Image, UnidentifiedImageError
+from starlette.concurrency import run_in_threadpool
+import uvicorn
 
-from mylib.logic import adjust_brightness, predict_class, resize_image
+from mylib.logic import ImageClassifier, adjust_brightness, resize_image
+
+
+@asynccontextmanager
+async def lifespan(fastapi_app: FastAPI):
+    """Load the ONNX classifier once at startup."""
+    fastapi_app.state.classifier = ImageClassifier()
+    yield
+
 
 app = FastAPI(
     title="Image Classifier API",
     description="API for image classification and preprocessing",
-    version="0.1.0",
+    version="0.2.0",
+    lifespan=lifespan,
 )
 
 templates = Jinja2Templates(
@@ -41,14 +52,21 @@ async def home(request: Request):
 
 
 @app.get("/health")
-async def health():
-    return {"status": "ok"}
+async def health(request: Request):
+    classifier = request.app.state.classifier
+    return {
+        "status": "ok",
+        "model": classifier.metadata.get("model_name", "unknown"),
+        "version": classifier.metadata.get("version"),
+        "device": classifier.providers[0] if classifier.providers else "unknown",
+    }
 
 
 @app.post("/predict")
-async def predict(file: UploadFile = File(...)):
+async def predict(request: Request, file: UploadFile = File(...)):
     img = await _read_upload_image(file)
-    return {"predicted_class": predict_class(img)}
+    label = await run_in_threadpool(request.app.state.classifier.predict, img)
+    return {"predicted_class": label}
 
 
 @app.post("/resize")

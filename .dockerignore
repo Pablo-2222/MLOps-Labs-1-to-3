@@ -20,3 +20,10 @@ cli/
 modal_app.py
 LICENSE
 Makefile
+
+scripts/
+data/
+mlflow.db
+mlruns/
+plots/
+results/

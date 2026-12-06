@@ -1,4 +1,4 @@
-SRC := mylib api cli gui
+SRC := mylib api cli gui scripts
 
 .PHONY: install format format-check lint test run-api run-gui refactor all
 
@@ -12,7 +12,7 @@ format-check:
 	uv run black --check $(SRC) tests
 
 lint:
-	uv run pylint --recursive=y --disable=R,C $(SRC)
+	uv run pylint --rcfile=.pylintrc --recursive=y $(SRC)
 
 test:
 	uv run python -m pytest tests -vv --cov=mylib --cov=cli --cov=api --cov-fail-under=90

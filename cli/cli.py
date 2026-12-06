@@ -2,7 +2,7 @@ from pathlib import Path
 import click
 from PIL import Image, UnidentifiedImageError
 
-from mylib.logic import adjust_brightness, predict_class, resize_image
+from mylib.logic import ImageClassifier, adjust_brightness, resize_image
 
 
 def _open_image(path: str) -> Image.Image:
@@ -23,7 +23,8 @@ def cli():
 def predict(image_path: str):
     """Predict the class of an image."""
     img = _open_image(image_path)
-    click.echo(predict_class(img))
+    classifier = ImageClassifier()
+    click.echo(classifier.predict(img))
 
 
 @cli.command()

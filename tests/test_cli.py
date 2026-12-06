@@ -1,10 +1,11 @@
+import json
 from pathlib import Path
 import pytest
 from click.testing import CliRunner
 from PIL import Image
 
 from cli.cli import cli
-from mylib.logic import CLASSES
+from mylib.logic import DEFAULT_MODEL_DIR
 
 
 @pytest.fixture
@@ -20,9 +21,12 @@ def sample_img_path(tmp_path: Path) -> Path:
 
 
 def test_cli_predict(runner: CliRunner, sample_img_path: Path):
+    classes = json.loads(
+        (DEFAULT_MODEL_DIR / "class_labels.json").read_text(encoding="utf-8")
+    )["classes"]
     result = runner.invoke(cli, ["predict", str(sample_img_path)])
     assert result.exit_code == 0
-    assert result.output.strip() in CLASSES
+    assert result.output.strip() in classes
 
 
 def test_cli_predict_missing_file(runner: CliRunner, tmp_path: Path):

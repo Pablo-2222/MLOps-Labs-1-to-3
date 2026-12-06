@@ -1,20 +1,22 @@
 import io
+import json
 import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
 
 from api.api import app
-from mylib.logic import CLASSES
+from mylib.logic import DEFAULT_MODEL_DIR
 
 
 @pytest.fixture
-def client() -> TestClient:
-    return TestClient(app)
+def client():
+    with TestClient(app) as test_client:
+        yield test_client
 
 
 def _image_bytes() -> io.BytesIO:
     buf = io.BytesIO()
-    Image.new("RGB", (20, 20), color=(100, 100, 100)).save(buf, format="JPEG")
+    Image.new("RGB", (40, 40), color=(100, 100, 100)).save(buf, format="JPEG")
     buf.seek(0)
     return buf
 
@@ -28,16 +30,23 @@ def test_home(client: TestClient):
 def test_health(client: TestClient):
     res = client.get("/health")
     assert res.status_code == 200
-    assert res.json() == {"status": "ok"}
+    data = res.json()
+    assert data["status"] == "ok"
+    assert data["model"] == "oxford-pets-classifier"
+    assert data["version"] == 1
+    assert "CPUExecutionProvider" in data["device"]
 
 
 def test_predict(client: TestClient):
+    classes = json.loads(
+        (DEFAULT_MODEL_DIR / "class_labels.json").read_text(encoding="utf-8")
+    )["classes"]
     res = client.post(
         "/predict",
         files={"file": ("sample.jpg", _image_bytes(), "image/jpeg")},
     )
     assert res.status_code == 200
-    assert res.json()["predicted_class"] in CLASSES
+    assert res.json()["predicted_class"] in classes
 
 
 def test_predict_invalid_file(client: TestClient):
